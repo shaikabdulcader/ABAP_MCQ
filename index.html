@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABAP Cloud C_ABAPD – 60 MCQ Assessment</title>
+<style>
+:root{--pri:#0A6ED1;--sec:#0854A0;--bg:#F5F7FA;--sur:#FFFFFF;--txt:#1D2939;--mut:#667085;--bd:#E4E7EC;--ok:#16A34A;--err:#DC2626;--warn:#F59E0B;--soft:#EAF3FD;--code:#0F1B2D;--codet:#E6EDF7;--sh:0 1px 3px rgba(16,24,40,.08),0 1px 2px rgba(16,24,40,.04)}
+[data-theme=dark]{--bg:#0E1621;--sur:#16212F;--txt:#E6EDF5;--mut:#98A6B8;--bd:#263446;--soft:#1B2B40;--code:#0A111B;--sh:0 1px 3px rgba(0,0,0,.4)}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);font-size:15px;line-height:1.5}
+button,select,input{font:inherit;color:inherit}
+.app{display:flex;min-height:100vh}
+.side{width:240px;background:var(--sec);color:#fff;flex-shrink:0;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;z-index:30}
+.brand{padding:20px 18px 14px;border-bottom:1px solid rgba(255,255,255,.15)}
+.brand b{display:block;font-size:17px}.brand small{opacity:.8;font-size:12px}
+.nav{padding:10px 8px;flex:1;overflow:auto}
+.nav button{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;color:#fff;padding:10px 12px;border-radius:8px;cursor:pointer;text-align:left;opacity:.88;font-size:14px}
+.nav button:hover{background:rgba(255,255,255,.1);opacity:1}.nav button.on{background:#fff;color:var(--sec);opacity:1;font-weight:600}
+.nav .ic{width:18px;text-align:center}
+.side .foot{padding:12px 16px;font-size:11px;opacity:.75;border-top:1px solid rgba(255,255,255,.15)}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:12px;padding:12px 24px;background:var(--sur);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:20}
+.top h1{font-size:18px;margin:0;flex:1}
+.burger{display:none;background:none;border:1px solid var(--bd);border-radius:8px;padding:6px 10px;cursor:pointer}
+.content{padding:24px;max-width:1240px;width:100%;margin:0 auto}
+.card{background:var(--sur);border:1px solid var(--bd);border-radius:12px;box-shadow:var(--sh);padding:18px;margin-bottom:18px}
+.card h3{margin:0 0 12px;font-size:16px}
+.grid{display:grid;gap:16px}.g6{grid-template-columns:repeat(6,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.stat{background:var(--sur);border:1px solid var(--bd);border-radius:12px;padding:14px 16px;box-shadow:var(--sh)}
+.stat .l{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.03em}.stat .v{font-size:26px;font-weight:700;color:var(--pri)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--pri);background:var(--pri);color:#fff;padding:8px 14px;border-radius:8px;cursor:pointer;font-weight:600;font-size:14px;transition:background .15s,transform .05s}
+.btn:hover{background:var(--sec)}.btn:active{transform:translateY(1px)}
+.btn.o{background:transparent;color:var(--pri)}.btn.o:hover{background:var(--soft)}
+.btn.d{background:var(--err);border-color:var(--err)}.btn.w{background:var(--warn);border-color:var(--warn);color:#1D2939}
+.btn.s{padding:5px 10px;font-size:13px}.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.sp{flex:1}
+.mut{color:var(--mut)}.small{font-size:13px}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;background:var(--soft);color:var(--pri)}
+.pill.ok{background:rgba(22,163,74,.13);color:var(--ok)}.pill.err{background:rgba(220,38,38,.12);color:var(--err)}.pill.warn{background:rgba(245,158,11,.16);color:#B45309}.pill.gr{background:var(--bd);color:var(--mut)}
+.bar{height:8px;background:var(--bd);border-radius:99px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--pri);border-radius:99px;transition:width .3s}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 10px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{font-size:12px;color:var(--mut);text-transform:uppercase;cursor:default}th.sort{cursor:pointer}
+.tw{overflow-x:auto}
+.day{display:flex;gap:14px;padding:14px;border:1px solid var(--bd);border-radius:12px;margin-bottom:10px;background:var(--sur)}
+.day .num{width:52px;height:52px;border-radius:12px;background:var(--soft);color:var(--pri);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
+.day .num small{font-size:10px;font-weight:600}.day.mock{border-color:var(--warn);background:linear-gradient(0deg,rgba(245,158,11,.05),rgba(245,158,11,.05)),var(--sur)}.day.mock .num{background:rgba(245,158,11,.16);color:#B45309}
+.day .body{flex:1;min-width:0}.day h4{margin:0 0 4px;font-size:15px}
+.subs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.subs span{font-size:12px;border:1px solid var(--bd);border-radius:6px;padding:1px 7px;color:var(--mut)}
+label.f{display:block;font-size:13px;font-weight:600;margin:0 0 6px}
+select,input[type=text],input[type=number],input[type=search]{width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--sur)}
+.chk{display:flex;align-items:center;gap:8px;margin:6px 0;cursor:pointer;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--bd);background:var(--sur);border-radius:8px;padding:7px 12px;cursor:pointer;font-size:14px}
+.chip.on{border-color:var(--pri);background:var(--soft);color:var(--pri);font-weight:600}
+/* exam */
+.exam{display:grid;grid-template-columns:1fr 280px;gap:18px}
+.qhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;padding:4px 12px;border-radius:8px;background:var(--soft);color:var(--pri)}
+.timer.low{background:rgba(220,38,38,.12);color:var(--err)}
+.qtext{font-size:17px;font-weight:600;margin:6px 0 12px}
+pre.code{background:var(--code);color:var(--codet);padding:12px 14px;border-radius:8px;overflow-x:auto;font-family:Consolas,"Courier New",monospace;font-size:13.5px;margin:0 0 14px;white-space:pre}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;border:1.5px solid var(--bd);background:var(--sur);border-radius:10px;padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--pri)}.opt .k{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--bd);display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;font-size:13px}
+.opt.sel{border-color:var(--pri);background:var(--soft)}.opt.sel .k{background:var(--pri);color:#fff;border-color:var(--pri)}
+.opt.right{border-color:var(--ok);background:rgba(22,163,74,.08)}.opt.right .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--err);background:rgba(220,38,38,.07)}.opt.wrong .k{background:var(--err);border-color:var(--err);color:#fff}
+.opt:disabled{cursor:default}
+.expl{border-left:4px solid var(--pri);background:var(--soft);padding:10px 14px;border-radius:6px;margin:8px 0 4px;font-size:14px}
+.pal{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.pal button{aspect-ratio:1;border-radius:8px;border:1.5px solid transparent;background:var(--bd);color:var(--txt);font-weight:600;cursor:pointer;position:relative;font-size:13px}
+.pal button.vis{background:var(--pri);color:#fff}.pal button.ans{background:var(--ok);color:#fff}.pal button.rev{background:var(--warn);color:#1D2939}
+.pal button.ansrev{background:var(--ok);color:#fff}.pal button.ansrev::after{content:"";position:absolute;top:3px;right:3px;width:8px;height:8px;border-radius:50%;background:var(--warn);border:1.5px solid #fff}
+.pal button.cur{outline:3px solid var(--txt);outline-offset:1px}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:12px;margin-top:12px;color:var(--mut)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px}
+.navbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+/* results */
+.big{font-size:44px;font-weight:800;line-height:1}
+.rv{border:1px solid var(--bd);border-left:5px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:12px;background:var(--sur)}
+.rv.c{border-left-color:var(--ok)}.rv.x{border-left-color:var(--err)}.rv.u{border-left-color:var(--warn)}
+.rv .ans{font-size:14px;margin:4px 0}
+.ok{color:var(--ok)}.err{color:var(--err)}
+svg text{fill:var(--mut);font-size:11px}
+.modal{position:fixed;inset:0;background:rgba(10,20,35,.5);display:flex;align-items:center;justify-content:center;z-index:100;padding:16px}
+.modal .box{background:var(--sur);border-radius:14px;max-width:460px;width:100%;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.modal h3{margin:0 0 8px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1D2939;color:#fff;padding:10px 18px;border-radius:8px;z-index:200;font-size:14px;box-shadow:var(--sh)}
+.empty{text-align:center;padding:30px;color:var(--mut)}
+.note{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.35);border-radius:8px;padding:10px 12px;font-size:13px}
+.bm{background:none;border:0;cursor:pointer;font-size:18px;color:var(--mut);padding:0 4px}.bm.on{color:var(--warn)}
+.hide{display:none!important}
+@media(max-width:1100px){.g6{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){.exam{grid-template-columns:1fr}.g4,.g3{grid-template-columns:repeat(2,1fr)}.g2{grid-template-columns:1fr}}
+@media(max-width:760px){.side{position:fixed;left:-260px;transition:left .2s}.side.open{left:0;box-shadow:0 0 40px rgba(0,0,0,.4)}.burger{display:block}.content{padding:14px}.top{padding:10px 14px}.g6{grid-template-columns:repeat(2,1fr)}.stat .v{font-size:22px}.day{flex-direction:column}.big{font-size:36px}}
+@media print{.side,.top,.noprint{display:none!important}.content{max-width:none;padding:0}.card,.rv{box-shadow:none;break-inside:avoid}body{background:#fff}}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><b>ABAP Cloud MCQ</b><small>C_ABAPD · Basic ABAP · 14-day plan</small></div>
+    <nav class="nav">
+      <button data-v="dashboard"><span class="ic">▦</span>Dashboard</button>
+      <button data-v="planner"><span class="ic">☰</span>14-Day Planner</button>
+      <button data-v="setup"><span class="ic">▶</span>Start a Test</button>
+      <button data-v="exam"><span class="ic">✎</span>Examination</button>
+      <button data-v="bank"><span class="ic">❓</span>Question Bank</button>
+      <button data-v="history"><span class="ic">🕘</span>Exam History</button>
+      <button data-v="progress"><span class="ic">📈</span>My Progress</button>
+      <button data-v="settings"><span class="ic">⚙</span>Settings</button>
+    </nav>
+    <div class="foot">Scores are stored in this browser only (local storage). No server, no sync.</div>
+  </aside>
+  <div class="main">
+    <header class="top"><button class="burger" id="burger" aria-label="Menu">☰</button><h1 id="title">Dashboard</h1><button class="btn o s" id="themeBtn">☾ Dark</button></header>
+    <main class="content" id="content"></main>
+  </div>
+</div>
+<script>
+/* ===== 14-DAY C_ABAPD PLANNER ===== */
+const PLAN = {
+  sem:"SEM 3 – to be certified in SEM 4", course:"Basic ABAP",
+  cert:"C_ABAPD – SAP Certified Associate – Back-End Developer – ABAP Cloud",
+  learning:"https://learning.sap.com/courses/delta-content-abap-developer",
+  exam:"https://learning.sap.com/certifications/sap-certified-associate-back-end-developer-abap-cloud"
+};
+const DAYS = [
+ {day:1, id:1, title:"ABAP in SAP S/4HANA – Part 1", subs:["SAP S/4HANA development model","Eclipse ADT setup","ABAP development objects overview"]},
+ {day:2, id:2, title:"ABAP in SAP S/4HANA – Part 2", subs:["Project structure in Eclipse","ABAP package organization","Transport layer fundamentals"]},
+ {day:3, id:3, title:"Variables & Debugging – Part 1", subs:["Data types (elementary/complex)","Constants","Variables","Type declarations"]},
+ {day:4, id:4, title:"Variables & Debugging – Part 2", subs:["Eclipse debugger usage","Breakpoints","Watchpoints","Call stack analysis"]},
+ {day:5, id:5, title:"Calling Reusable Procedures", subs:["Function modules","Class methods","Code reuse principles","Best practices"]},
+ {day:6, id:6, title:"Internal Tables & Open SQL – Part 1", subs:["Structure types","Internal table types (standard/sorted/hashed)","Populating tables","Iterating tables"]},
+ {day:7, mock:1, title:"Revision and Mock Test 1 (1st half)", covers:[1,2,3,4,5,6]},
+ {day:8, id:8, title:"Internal Tables & Open SQL – Part 2", subs:["Open SQL (SELECT/INSERT/UPDATE/DELETE)","Table creation","SQL optimization"]},
+ {day:9, id:9, title:"Core Data Services (CDS)", subs:["CDS view creation","Annotations","Consumption in ABAP reports"]},
+ {day:10, id:10, title:"Object Orientation – Part 1", subs:["ABAP OO basics","Class modeling","Attributes/methods","Object instantiation"]},
+ {day:11, id:11, title:"Object Orientation – Part 2", subs:["Constructors","Static vs instance methods","Factory method pattern"]},
+ {day:12, id:12, title:"Inheritance & Interfaces", subs:["Inheritance concepts","Polymorphism","Method redefinition","Interface implementation"]},
+ {day:13, id:13, title:"Real-world Integration", subs:["CDS+OO integration","Performance tuning","Error handling","Best practices"]},
+ {day:14, mock:2, title:"Revision and Mock Test 2 (Complete)", covers:[1,2,3,4,5,6,8,9,10,11,12,13]}
+];
+const TOPIC_DAYS = DAYS.filter(d => !d.mock);
+
+/* Q[dayId] = [ [difficulty, subtopic, question, [A,B,C,D], correctIndex, explanation, codeLines?], ...5 ] */
+const Q = {};
+
+Q[1] = [
+["Beginner","Eclipse ADT setup","Which development environment is used to build ABAP Cloud applications (CDS, RAP behavior definitions, service bindings)?",["SAP GUI transaction SE80","Eclipse with ABAP Development Tools (ADT)","SAP Web IDE Full-Stack","Visual Studio with an ABAP plug-in"],1,"ABAP Cloud object types such as CDS view entities, behavior definitions and service bindings are created in Eclipse with ADT. SE80 cannot edit them."],
+["Beginner","SAP S/4HANA development model","Which ABAP language version is used for ABAP Cloud development?",["Standard ABAP","ABAP for Key Users","ABAP for Cloud Development","Static ABAP with Restricted Object Use"],2,"ABAP Cloud uses the language version 'ABAP for Cloud Development'. It restricts the syntax and allows only released SAP APIs."],
+["Intermediate","SAP S/4HANA development model","A class with language version 'ABAP for Cloud Development' reads the SAP table MARA directly. What happens?",["The code works because MARA is a standard table","A syntax error occurs because MARA is not a released API","The code activates but dumps only in production","Only a warning is shown"],1,"Only released objects (release contract C1) may be used in ABAP Cloud. Use a released CDS view such as I_Product instead of MARA."],
+["Intermediate","ABAP development objects overview","You save a class in ADT but do not activate it. Which version does the runtime execute?",["The inactive (saved) version","Nothing, so the call dumps","The last active version","A merged version"],2,"Saving creates an inactive version. The runtime always uses the last active version, so you must activate (Ctrl+F3)."],
+["Advanced","SAP S/4HANA development model","Activation fails with 'The use of CL_GUI_FRONTEND_SERVICES is not permitted'. What is the correct clean-core fix?",["Change the language version to Standard ABAP","Copy the SAP class into the Z namespace","Find a released successor API (API State tab / Released Objects tree) and use it","Wrap the call in TRY ... CATCH cx_root"],2,"Non-released APIs cannot be used in ABAP Cloud. Check the API State in the Properties view and switch to a released successor. Lowering the language version breaks clean core."]
+];
+
+Q[2] = [
+["Beginner","Transport layer fundamentals","What is the purpose of a transport request?",["It locks a database table","It records changes to development objects so they can be moved to follow-on systems","It runs unit tests","It activates inactive objects"],1,"A transport request collects changed objects in tasks per developer. Releasing it exports the changes for import into test and production systems."],
+["Beginner","ABAP package organization","What is true about objects in the package $TMP?",["They are always transported","They are local objects and cannot be transported","They are released APIs","They are visible only in production"],1,"$TMP holds local objects. They are not recorded in a transport request and stay in the system where they were created."],
+["Intermediate","Project structure in Eclipse","In the ADT Project Explorer, under which node do you normally find your own packages and objects for a quick start?",["Favorite Packages (for example $TMP or your Z package)","Debug Configurations","Problems view","Installed Software"],0,"Each ABAP project in the Project Explorer shows 'Favorite Packages' and 'System Library'. You add your development packages to Favorite Packages."],
+["Intermediate","ABAP package organization","With package checks enforced, what decides which objects of package A can be used in package B?",["The transport layer","The object author","Package interfaces of package A (and use access for package B)","The software component name"],2,"Package interfaces expose selected objects. Other packages may use only those exposed objects, which keeps dependencies controlled."],
+["Advanced","Transport layer fundamentals","Several developers change objects under one transport request. What is the correct release sequence?",["Release the request first, then the tasks","Each developer releases their own task first, then the request owner releases the request","Only the last developer's change is exported","Tasks are released automatically on activation"],1,"A request contains one task per developer. Tasks must be released first. Releasing the request then exports all recorded objects."]
+];
+
+Q[3] = [
+["Beginner","Data types (elementary/complex)","Which built-in type holds character strings of variable length?",["c","string","n","x"],1,"STRING has a dynamic length. Type c has a fixed length, n is numeric text, and x is byte data."],
+["Beginner","Constants","Which statement correctly declares a constant?",["CONSTANTS c_max TYPE i VALUE 10.","DATA c_max TYPE i CONSTANT 10.","CONST c_max = 10.","FINAL c_max TYPE i VALUE 10."],0,"Constants are declared with CONSTANTS and a mandatory VALUE addition. They cannot be changed at runtime."],
+["Intermediate","Variables","Which type does LV_TEXT get from this inline declaration?",["c with length 3","string","n with length 3","c with length 1"],0,"A literal in single quotes has type c with the length of the literal. Use backquotes (`ABC`) to get type string.",["DATA(lv_text) = 'ABC'."]],
+["Intermediate","Type declarations","Which statement defines a local structure type?",["TYPES: BEGIN OF ty_s, id TYPE i, name TYPE string, END OF ty_s.","DATA: BEGIN OF ty_s TYPE STRUCTURE.","STRUCTURE ty_s { id: i }.","TYPES ty_s TYPE STRUCTURE OF i."],0,"A structure type is defined with TYPES BEGIN OF ... END OF and its components in between."],
+["Advanced","Variables","Which type and value does LV_VAL have?",["Type i, value 4","Type p, value 3.5","Type i, value 3","Type decfloat34, value 3.5"],0,"Both operands are type i, so LV_VAL is type i. ABAP rounds 3.5 commercially to 4. Use DIV for integer division, which gives 3.",["DATA(lv_val) = 7 / 2."]]
+];
+
+Q[4] = [
+["Beginner","Breakpoints","How do you set a breakpoint on a source line in ADT?",["Press F9 on the line","Double-click the left ruler (or press Ctrl+Shift+B)","Write the line number in the Console","Right-click the project and choose Debug"],1,"Double-clicking the ruler or pressing Ctrl+Shift+B toggles a breakpoint. ADT breakpoints are user (external) breakpoints by default."],
+["Beginner","Eclipse debugger usage","In the ADT debugger, what does F6 do?",["Step Into","Step Over","Step Return","Resume"],1,"F5 = Step Into, F6 = Step Over (runs the call without entering it), F7 = Step Return, F8 = Resume."],
+["Intermediate","Call stack analysis","What does the call stack in the ADT Debug view show?",["All database tables used","The sequence of active procedure calls that led to the current statement","The transport history","All breakpoints in the system"],1,"The call stack lists the active procedures, with the current one on top. Selecting an entry shows the variables of that level."],
+["Intermediate","Watchpoints","A variable gets a wrong value somewhere in a loop with 10,000 passes. What is the most efficient approach?",["Press F5 through every pass","Set a watchpoint on the variable, with a condition if needed","Add WRITE statements","Restart the system"],1,"A watchpoint stops exactly where the variable's value changes, so you don't need to step through every pass."],
+["Advanced","Breakpoints","You want to debug the backend code of an OData request sent from the Fiori preview app. What is needed?",["A session breakpoint in SAP GUI","A user (external) breakpoint for your user, which ADT sets by default","A watchpoint on SY-SUBRC","Nothing, because HTTP requests cannot be debugged"],1,"HTTP requests run in a separate session. User (external) breakpoints apply to every session of your user, so the debugger opens when the request reaches the line."]
+];
+
+Q[5] = [
+["Beginner","Function modules","Function modules are organized in which container?",["A package interface","A function group","A CDS view","A transport task"],1,"Every function module belongs to a function group, which also holds its shared global data."],
+["Beginner","Class methods","How do you call the static method GET_RATE of class ZCL_CURRENCY?",["zcl_currency->get_rate( )","zcl_currency=>get_rate( )","zcl_currency-get_rate( )","CALL zcl_currency.get_rate."],1,"Static methods are called with the class component selector =>. Instance methods use -> on an object reference."],
+["Intermediate","Function modules","In ABAP Cloud, can you call any SAP function module with CALL FUNCTION?",["Yes, all function modules are allowed","No, only function modules released for ABAP Cloud (C1 contract) can be called","Only remote-enabled function modules","Only function modules in $TMP"],1,"Like all SAP objects, function modules can be used in ABAP Cloud only if they are released. New reusable logic should be built as classes."],
+["Intermediate","Code reuse principles","Several programs need the same price calculation. What is the best reuse approach?",["Copy the code into each program","Put the logic in a method of a global class and call it from each program","Use a macro","Save the code in a text file"],1,"A global class method keeps the logic in one place. It is easy to test with ABAP Unit, and every caller gets the same behavior."],
+["Advanced","Best practices","Which method signature follows clean ABAP best practices for returning one calculated value?",["METHODS calc EXPORTING ev_result TYPE p.","METHODS calc IMPORTING iv_amount TYPE p RETURNING VALUE(rv_result) TYPE p.","METHODS calc CHANGING cv_result TYPE p.","FORM calc USING p_amount."],1,"Prefer RETURNING for one result. It allows functional calls inside expressions, such as DATA(r) = lo->calc( 100 ). FORM routines are obsolete and not allowed in ABAP Cloud."]
+];
+
+Q[6] = [
+["Beginner","Internal table types (standard/sorted/hashed)","Which table type gives key access in constant time, regardless of the number of rows?",["Standard table","Sorted table","Hashed table","Index table"],2,"Hashed tables use a unique key and a hash algorithm, so key reads take constant time. They have no index."],
+["Beginner","Structure types","Given TYPES: BEGIN OF ty_customer, id TYPE i, name TYPE string, END OF ty_customer. and DATA ls_customer TYPE ty_customer., how do you access NAME?",["ls_customer.name","ls_customer-name","ls_customer->name","ls_customer=>name"],1,"Structure components are accessed with the component selector '-'. The arrow -> is used for references, and => for static class components."],
+["Intermediate","Populating tables","How many rows does LT_NUMS contain?",["1","3","0","Syntax error"],1,"Each pair of brackets inside VALUE creates one row, so the table has 3 rows.",["TYPES tt_int TYPE STANDARD TABLE OF i WITH EMPTY KEY.","DATA(lt_nums) = VALUE tt_int( ( 10 ) ( 20 ) ( 30 ) )."]],
+["Intermediate","Iterating tables","What is the effect of this loop?",["Only a copy is changed","Each row's PRICE in LT_FLIGHTS is changed directly","Syntax error: field symbols are read-only","A runtime error"],1,"ASSIGNING points the field symbol at each row, so the table itself changes. No MODIFY is needed, and nothing is copied.",["LOOP AT lt_flights ASSIGNING FIELD-SYMBOL(<ls_f>).","  <ls_f>-price = <ls_f>-price * '1.1'.","ENDLOOP."]],
+["Advanced","Internal table types (standard/sorted/hashed)","What happens when you APPEND a row that breaks the sort order of a SORTED table?",["The row is placed at the correct position","The row is ignored and SY-SUBRC = 4","The table becomes a standard table","A runtime error occurs"],3,"APPEND always adds at the end, so breaking the sort order causes a runtime error (ITAB_ILLEGAL_SORT_ORDER). Use INSERT for sorted tables."]
+];
+
+Q[8] = [
+["Beginner","Open SQL (SELECT/INSERT/UPDATE/DELETE)","Which statement reads rows from a database table into an internal table?",["SELECT ... FROM ... INTO TABLE @lt_data.","READ TABLE dbtab INTO lt_data.","LOOP AT dbtab INTO lt_data.","FETCH dbtab INTO lt_data."],0,"SELECT ... INTO TABLE fills an internal table. READ TABLE and LOOP AT work on internal tables, not database tables."],
+["Beginner","Open SQL (SELECT/INSERT/UPDATE/DELETE)","In modern ABAP SQL, what does the @ in @lv_carrier indicate?",["A CDS annotation","An ABAP host variable","A database index","A comment"],1,"Host variables and host expressions are escaped with @ in strict-mode ABAP SQL, for example WHERE carrier_id = @lv_carrier."],
+["Intermediate","Table creation","In ADT, which client-dependent key field definition is correct in a database table?",["key client : abap.clnt not null;","key mandt : string;","client : int4;","key client : abap.char(3) null;"],0,"Client-dependent tables start with the key field client of type abap.clnt marked not null, for example key client : abap.clnt not null;"],
+["Intermediate","Open SQL (SELECT/INSERT/UPDATE/DELETE)","What does this statement do?",["It inserts a new row","It changes STATUS to 'X' for all rows of ztravel where CUSTOMER_ID = 100","It changes only the first row","Syntax error: UPDATE needs a work area"],1,"UPDATE ... SET ... WHERE changes the listed columns in every row that meets the condition. SY-DBCNT holds the number of changed rows.",["UPDATE ztravel SET status = 'X' WHERE customer_id = 100."]],
+["Advanced","SQL optimization","Which change most improves this code's performance?",["Keep it as is","Replace it with one SELECT using a JOIN (or FOR ALL ENTRIES) before the loop, and read only the needed columns","Add WAIT UP TO 1 SECONDS","Use SELECT * to read more data at once"],1,"A SELECT inside a loop sends one database round trip per row (the N+1 problem). One set-based SELECT with only the needed fields pushes the work to the database.",["LOOP AT lt_travel INTO DATA(ls_t).","  SELECT SINGLE * FROM zcustomer","    WHERE customer_id = @ls_t-customer_id","    INTO @DATA(ls_c).","ENDLOOP."]]
+];
+
+Q[9] = [
+["Beginner","CDS view creation","Which statement starts a CDS view entity definition?",["DEFINE VIEW ENTITY","CREATE VIEW AS","DEFINE TABLE","TYPES VIEW"],0,"Modern CDS views are written as define view entity ZI_... as select from ... in a data definition."],
+["Beginner","Annotations","What is the purpose of @EndUserText.label in a CDS view?",["It defines the primary key","It gives a translatable, human-readable description","It creates an index","It grants authorizations"],1,"@EndUserText.label provides a readable description of the view or of a field."],
+["Intermediate","Consumption in ABAP reports","How do you read data from the CDS view entity ZI_TRAVEL in ABAP?",["SELECT FROM zi_travel FIELDS ... INTO TABLE @DATA(lt).","CALL VIEW zi_travel.","READ ENTITY zi_travel.","LOOP AT zi_travel."],0,"CDS view entities are read with ABAP SQL just like database tables, using the view entity name."],
+["Intermediate","Annotations","What is the effect of @AccessControl.authorizationCheck: #CHECK?",["No authorization check at all","Access control roles (DCL) for the view are evaluated, with a syntax warning if none exists","The view becomes read-only","The view is buffered"],1,"#CHECK means a DCL role should exist. When the view is read with ABAP SQL, the role's conditions filter the result."],
+["Advanced","CDS view creation","What is true about CDS view entities, compared with classic DDIC-based CDS views?",["They require @AbapCatalog.sqlViewName","They do not generate an additional SQL view in the ABAP Dictionary, so no sqlViewName is needed","They cannot have associations","They can be used only in classic ABAP"],1,"View entities (define view entity) have no separate DDIC SQL view and no sqlViewName annotation. They activate faster and are the recommended type for ABAP Cloud."]
+];
+
+Q[10] = [
+["Beginner","ABAP OO basics","Which two parts does every ABAP class have?",["DEFINITION and IMPLEMENTATION","HEADER and BODY","INTERFACE and MODULE","TYPES and DATA"],0,"The DEFINITION declares components and visibility. The IMPLEMENTATION contains the method code."],
+["Beginner","Object instantiation","Which statement creates an instance of class LCL_FLIGHT?",["DATA(lo) = NEW lcl_flight( ).","DATA(lo) = lcl_flight.","CREATE lcl_flight.","lo = INSTANCE lcl_flight."],0,"NEW lcl_flight( ) creates an object and returns a reference. CREATE OBJECT lo is the older equivalent."],
+["Intermediate","Attributes/methods","Where can a PRIVATE attribute of a class be accessed?",["Anywhere","Only inside the class itself (and its friends)","In subclasses only","In the same package only"],1,"Private components are visible only inside the class (and to declared friends). Expose them through public methods to keep encapsulation."],
+["Intermediate","Class modeling","What happens with this code?",["It works","Syntax error: MV_BALANCE is private and cannot be accessed from outside","A runtime error","The value is ignored"],1,"Access to private attributes from outside the class is a syntax error. Provide a public method such as deposit( ) instead.",["CLASS lcl_account DEFINITION.","  PRIVATE SECTION.","    DATA mv_balance TYPE p DECIMALS 2.","ENDCLASS.","...","DATA(lo) = NEW lcl_account( ).","lo->mv_balance = 100."]],
+["Advanced","Object instantiation","What is the value of LO1->MV_NAME at the end?",["Initial","A","B","A runtime error"],2,"lo2 = lo1 copies the reference, not the object. Both variables point to the same instance, so the change through lo2 is visible through lo1.",["DATA(lo1) = NEW lcl_person( ).","lo1->mv_name = 'A'.","DATA(lo2) = lo1.","lo2->mv_name = 'B'."]]
+];
+
+Q[11] = [
+["Beginner","Constructors","What is the name of the instance constructor method?",["constructor","init","new","class_constructor"],0,"The instance constructor is the method CONSTRUCTOR. CLASS_CONSTRUCTOR is the static constructor."],
+["Beginner","Static vs instance methods","Which keyword declares a static method?",["METHODS","CLASS-METHODS","STATIC METHODS","SHARED METHODS"],1,"CLASS-METHODS declares static methods, and CLASS-DATA declares static attributes."],
+["Intermediate","Static vs instance methods","What can a static method access directly?",["Instance attributes through ME","Only static components of its class","All components of every instance","Nothing"],1,"Static methods run without an instance, so ME is not available and instance attributes cannot be accessed directly."],
+["Intermediate","Constructors","When is the static constructor CLASS_CONSTRUCTOR executed?",["Every time an instance is created","Once per internal session, before the class is accessed for the first time","Only when called explicitly","At system start"],1,"The runtime calls the static constructor automatically, exactly once, before the first access to the class."],
+["Advanced","Factory method pattern","A class is declared CREATE PRIVATE and has a public static method CREATE that returns a reference. Why?",["To make the class abstract","So that instances can be created only through the factory method, which controls and validates creation","To allow inheritance","Because private classes are faster"],1,"CREATE PRIVATE blocks NEW outside the class. The static factory method becomes the only creation path, so it can validate input, cache objects or return an interface type."]
+];
+
+Q[12] = [
+["Beginner","Inheritance concepts","Which addition declares a subclass?",["INHERITING FROM","EXTENDS","IMPLEMENTS","SUBCLASS OF"],0,"CLASS lcl_car DEFINITION INHERITING FROM lcl_vehicle. ABAP supports single inheritance only."],
+["Beginner","Interface implementation","How does a class declare that it implements interface ZIF_SHAPE?",["INTERFACES zif_shape. in the PUBLIC SECTION","IMPLEMENTS zif_shape.","INHERITING FROM zif_shape.","USING zif_shape."],0,"The INTERFACES statement in the public section adds the interface. Its methods are implemented as zif_shape~method_name."],
+["Intermediate","Method redefinition","How do you call the superclass version inside a redefined method?",["super->method_name( )","me->method_name( )","parent=>method_name( )","CALL SUPER."],0,"super->method_name( ) calls the superclass implementation, for example to extend its behavior instead of replacing it."],
+["Intermediate","Polymorphism","LO_VEHICLE is TYPE REF TO lcl_vehicle and points to an LCL_CAR object, which redefines GET_INFO. Which implementation runs for lo_vehicle->get_info( )?",["lcl_vehicle's version","lcl_car's version (dynamic binding)","Both versions","Syntax error"],1,"The dynamic type of the object (lcl_car) decides which implementation runs. This is polymorphism through dynamic binding."],
+["Advanced","Polymorphism","What happens if LO_VEHICLE points to an LCL_TRUCK object (not an LCL_CAR) when this downcast runs?",["lo_car becomes initial","The cast works","The exception CX_SY_MOVE_CAST_ERROR is raised","Syntax error"],2,"A downcast is checked at runtime. If the object is not of the target type, CX_SY_MOVE_CAST_ERROR is raised. Check first with IS INSTANCE OF.",["DATA(lo_car) = CAST lcl_car( lo_vehicle )."]]
+];
+
+Q[13] = [
+["Beginner","CDS+OO integration","What is a common layering in ABAP Cloud apps that combine CDS and classes?",["Business logic in CDS, data reads in classes","CDS views model and push down data reads; classes hold business logic and orchestration","Only classes, no CDS","Only CDS, no classes"],1,"CDS views define the data model and do calculations in the database. ABAP classes contain the procedural business logic that uses this data."],
+["Beginner","Error handling","Which construct handles class-based exceptions?",["TRY ... CATCH ... ENDTRY","IF sy-subrc ... ENDIF only","ON ERROR ... END","CATCH SYSTEM-EXCEPTIONS only"],0,"Class-based exceptions are caught with TRY ... CATCH cx_... INTO DATA(lx) ... ENDTRY."],
+["Intermediate","Performance tuning","You need the total booking amount per customer. Which approach follows the code-to-data principle?",["Read all bookings and sum them in an ABAP loop","SELECT customer_id, SUM( amount ) ... GROUP BY customer_id (or the same aggregation in a CDS view)","Export the data to Excel","Read one row at a time in a loop"],1,"Aggregation in the database moves less data and uses SAP HANA's strengths. This is code pushdown."],
+["Intermediate","Error handling","What happens with this code if no row with TRAVEL_ID = 99 exists?",["ls_t is initial and processing continues","CX_SY_ITAB_LINE_NOT_FOUND is caught and the message is written","A runtime error ends the program","SY-SUBRC is set to 4"],1,"A table expression raises CX_SY_ITAB_LINE_NOT_FOUND when no row is found. The CATCH block handles it, so no dump occurs.",["TRY.","    DATA(ls_t) = lt_travel[ travel_id = 99 ].","  CATCH cx_sy_itab_line_not_found.","    out->write( `Travel not found` ).","ENDTRY."]],
+["Advanced","Best practices","A data access class is called in its constructor via an interface ZIF_TRAVEL_DAO. What is the main benefit?",["Faster activation","Dependency injection: in ABAP Unit tests, a test double can replace the real database access","It avoids the need for CDS","It disables authorization checks"],1,"Depending on an interface instead of a concrete class lets tests inject a fake implementation. The logic becomes testable without database data, which is a key best practice."]
+];
+
+</script>
+<script>
+/* ================= CORE ================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad = n => String(n).padStart(2, "0");
+const fmtTime = s => { s = Math.max(0, Math.round(s)); return `${pad(Math.floor(s/60))}:${pad(s%60)}`; };
+const fmtDate = iso => { const d = new Date(iso); return isNaN(d) ? "-" : d.toLocaleString(undefined,{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}); };
+const pct = (a,b) => b ? Math.round(a/b*1000)/10 : 0;
+const LETTERS = ["A","B","C","D"];
+const DIFFS = ["Beginner","Intermediate","Advanced"];
+
+/* deterministic shuffle so correct answers are spread over A–D in the bank itself */
+function seeded(str){ let h = 2166136261; for (const c of str){ h ^= c.charCodeAt(0); h = Math.imul(h,16777619); } return () => { h ^= h<<13; h ^= h>>>17; h ^= h<<5; return ((h>>>0)%100000)/100000; }; }
+function shuffle(arr, rnd = Math.random){ const a = arr.slice(); for (let i=a.length-1;i>0;i--){ const j = Math.floor(rnd()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+/* ================= QUESTION BANK ================= */
+const QUESTIONS = [];
+TOPIC_DAYS.forEach(d => (Q[d.id]||[]).forEach((r,i) => {
+  const id = `D${pad(d.day)}-Q${pad(i+1)}`;
+  const perm = shuffle([0,1,2,3], seeded(id));
+  QUESTIONS.push({ id, dayId:d.id, day:d.day, topicName:d.title, difficulty:r[0], subtopic:r[1], question:r[2],
+    options:perm.map(p => r[3][p]), correctAnswer:perm.indexOf(r[4]), explanation:r[5], code:r[6] ? r[6].join("\n") : "" });
+}));
+const QMAP = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
+const dayById = id => DAYS.find(d => d.id === id);
+
+function validateBank(){
+  const errs = [], ids = new Set(), texts = new Set();
+  if (TOPIC_DAYS.length !== 12) errs.push(`Expected 12 topic days, found ${TOPIC_DAYS.length}`);
+  if (QUESTIONS.length !== 60) errs.push(`Expected 60 questions, found ${QUESTIONS.length}`);
+  TOPIC_DAYS.forEach(d => {
+    const qs = QUESTIONS.filter(q => q.dayId === d.id);
+    if (qs.length !== 5) errs.push(`Day ${d.day}: ${qs.length} questions (expected 5)`);
+    d.subs.forEach(s => { if (!qs.some(q => q.subtopic === s)) errs.push(`Day ${d.day}: subtopic not covered – ${s}`); });
+  });
+  QUESTIONS.forEach(q => {
+    if (ids.has(q.id)) errs.push(`Duplicate id ${q.id}`); ids.add(q.id);
+    if (texts.has(q.question)) errs.push(`Duplicate question text ${q.id}`); texts.add(q.question);
+    if (!Array.isArray(q.options) || q.options.length !== 4 || q.options.some(o => !o)) errs.push(`${q.id}: needs 4 options`);
+    if (!(q.correctAnswer >= 0 && q.correctAnswer < 4)) errs.push(`${q.id}: invalid correct index`);
+    if (!q.explanation) errs.push(`${q.id}: missing explanation`);
+    if (!DIFFS.includes(q.difficulty)) errs.push(`${q.id}: invalid difficulty`);
+  });
+  return errs;
+}
+const BANK_ERRORS = validateBank();
+
+/* ================= STORAGE ================= */
+const K = { att:"abapc60_attempts", set:"abapc60_settings", bm:"abapc60_bookmarks", run:"abapc60_inprogress" };
+const DEFAULT_SETTINGS = { name:"", passPct:60, duration:15, count:10, theme:"light", negative:false, autoSubmit:true, explainMode:"end", randomQ:true, randomO:true };
+let storageWarn = "";
+function load(key, fallback, check){
+  try { const raw = localStorage.getItem(key); if (raw == null) return fallback; const v = JSON.parse(raw); if (check && !check(v)) throw 0; return v; }
+  catch(e){ storageWarn = "Some saved data was unreadable and has been reset."; return fallback; }
+}
+function save(key, val){ try { localStorage.setItem(key, JSON.stringify(val)); return true; } catch(e){ toast("Could not save – browser storage is full or blocked."); return false; } }
+const validAttempt = a => a && typeof a === "object" && typeof a.id === "string" && Array.isArray(a.responses) && typeof a.percentage === "number";
+let attempts = load(K.att, [], Array.isArray).filter(validAttempt);
+let settings = Object.assign({}, DEFAULT_SETTINGS, load(K.set, {}, v => v && typeof v === "object"));
+let bookmarks = new Set(load(K.bm, [], Array.isArray).filter(id => QMAP[id]));
+const saveAttempts = () => save(K.att, attempts);
+const saveSettings = () => save(K.set, settings);
+const saveBookmarks = () => save(K.bm, [...bookmarks]);
+
+/* ================= UI HELPERS ================= */
+function toast(msg){ document.querySelectorAll(".toast").forEach(x=>x.remove()); const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2600); }
+function modal({title, body, ok="OK", cancel="Cancel", danger=false, onOk, onCancel, noCancel=false}){
+  const m = document.createElement("div"); m.className = "modal";
+  m.innerHTML = `<div class="box" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><div class="mut" style="margin-bottom:18px">${body}</div>
+   <div class="row" style="justify-content:flex-end">${noCancel?"":`<button class="btn o" data-x>${esc(cancel)}</button>`}<button class="btn ${danger?"d":""}" data-ok>${esc(ok)}</button></div></div>`;
+  document.body.appendChild(m);
+  const close = () => m.remove();
+  m.querySelector("[data-ok]").onclick = () => { close(); onOk && onOk(); };
+  const x = m.querySelector("[data-x]"); if (x) x.onclick = () => { close(); onCancel && onCancel(); };
+  m.querySelector("[data-ok]").focus();
+}
+function download(name, text, type){ const b = new Blob([text], {type}); const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+function band(p){ if (p == null) return {t:"Not attempted", c:"gr"}; if (p >= 80) return {t:"Excellent", c:"ok"}; if (p >= 60) return {t:"Good", c:""}; if (p >= 40) return {t:"Needs Improvement", c:"warn"}; return {t:"Requires Revision", c:"err"}; }
+function applyTheme(){ document.documentElement.setAttribute("data-theme", settings.theme === "dark" ? "dark" : "light"); $("#themeBtn").textContent = settings.theme === "dark" ? "☀ Light" : "☾ Dark"; }
+
+/* ================= SVG CHARTS ================= */
+function lineChart(vals, labels, passLine){
+  if (!vals.length) return `<div class="empty">No attempts yet – take a test to see your trend.</div>`;
+  const W=640,H=220,L=34,R=12,T=12,B=28, n=vals.length;
+  const x = i => n === 1 ? (L+W-R)/2 : L + i*(W-L-R)/(n-1), y = v => T + (100-v)*(H-T-B)/100;
+  let g = "";
+  [0,25,50,75,100].forEach(v => g += `<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--bd)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`);
+  if (passLine != null) g += `<line x1="${L}" x2="${W-R}" y1="${y(passLine)}" y2="${y(passLine)}" stroke="var(--warn)" stroke-dasharray="5 4"/><text x="${W-R}" y="${y(passLine)-4}" text-anchor="end">pass ${passLine}%</text>`;
+  const pts = vals.map((v,i) => `${x(i)},${y(v)}`).join(" ");
+  g += `<polyline points="${pts}" fill="none" stroke="var(--pri)" stroke-width="2.5"/>`;
+  vals.forEach((v,i) => g += `<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="var(--sur)" stroke="var(--pri)" stroke-width="2"><title>${esc(labels[i])}: ${v}%</title></circle>`);
+  const step = Math.ceil(n/10); vals.forEach((v,i) => { if (i%step===0 || i===n-1) g += `<text x="${x(i)}" y="${H-8}" text-anchor="middle">#${i+1}</text>`; });
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Score trend">${g}</svg>`;
+}
+function hBars(items){ // [{label, value(0-100|null), sub}]
+  if (!items.length) return `<div class="empty">No data yet.</div>`;
+  return items.map(it => { const b = band(it.value); const col = it.value==null ? "var(--bd)" : b.c==="ok"?"var(--ok)":b.c==="warn"?"var(--warn)":b.c==="err"?"var(--err)":"var(--pri)";
+    return `<div style="margin-bottom:10px"><div class="row small"><span style="font-weight:600">${esc(it.label)}</span><span class="sp"></span><span class="mut">${it.sub||""}</span><b>${it.value==null?"–":it.value+"%"}</b></div>
+    <div class="bar"><i style="width:${it.value||0}%;background:${col}"></i></div></div>`; }).join("");
+}
+function donut(parts){ // [{v,color,label}]
+  const tot = parts.reduce((s,p) => s+p.v, 0) || 1, r = 60, c = 2*Math.PI*r; let off = 0, seg = "";
+  parts.forEach(p => { const len = p.v/tot*c; if (p.v) seg += `<circle r="${r}" cx="80" cy="80" fill="none" stroke="${p.color}" stroke-width="24" stroke-dasharray="${len} ${c-len}" stroke-dashoffset="${-off}" transform="rotate(-90 80 80)"><title>${p.label}: ${p.v}</title></circle>`; off += len; });
+  return `<div class="row" style="gap:20px"><svg viewBox="0 0 160 160" width="150" height="150"><circle r="${r}" cx="80" cy="80" fill="none" stroke="var(--bd)" stroke-width="24"/>${seg}</svg>
+   <div>${parts.map(p => `<div class="small"><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:${p.color};margin-right:6px;vertical-align:-1px"></i>${p.label}: <b>${p.v}</b></div>`).join("")}</div></div>`;
+}
+
+/* ================= STATS ================= */
+function dayStats(){
+  const s = {}; TOPIC_DAYS.forEach(d => s[d.id] = {attempts:0, best:null, latest:null, prev:null, correct:0, total:0});
+  attempts.slice().sort((a,b) => new Date(a.date)-new Date(b.date)).forEach(a => {
+    Object.entries(a.topicPerformance||{}).forEach(([id,tp]) => { const t = s[id]; if (!t || !tp.total) return;
+      const p = pct(tp.correct, tp.total); t.attempts++; t.correct += tp.correct; t.total += tp.total;
+      t.prev = t.latest; t.latest = p; t.best = t.best==null ? p : Math.max(t.best, p); });
+  });
+  return s;
+}
+function status(st){ if (!st.attempts) return {t:"Not attempted", c:"gr", k:"none"}; return st.latest >= settings.passPct ? {t:"Completed", c:"ok", k:"done"} : {t:"Needs improvement", c:"warn", k:"weak"}; }
+
+/* ================= ROUTER ================= */
+const VIEWS = { dashboard:"Dashboard", planner:"14-Day Planner", setup:"Start a Test", exam:"Examination", results:"Results", history:"Exam History", progress:"My Progress", bank:"Question Bank", settings:"Settings" };
+let view = "dashboard", exam = null, timerId = null, resultAttempt = null;
+function go(v){
+  if (exam && v !== "exam" && view === "exam"){ modal({title:"Leave the examination?", body:"Your answers are kept and you can resume from the Dashboard. The timer keeps running.", ok:"Leave", onOk:() => { stopTimer(); exam.paused = true; persistRun(); view = v; render(); }}); return; }
+  view = v; render(); window.scrollTo(0,0); $(".side").classList.remove("open");
+}
+function render(){
+  document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("on", b.dataset.v === view || (view==="results" && b.dataset.v==="history")));
+  $("#title").textContent = VIEWS[view];
+  const c = $("#content");
+  ({dashboard:vDashboard, planner:vPlanner, setup:vSetup, exam:vExam, results:vResults, history:vHistory, progress:vProgress, bank:vBank, settings:vSettings})[view](c);
+}
+
+/* ================= DASHBOARD ================= */
+function vDashboard(c){
+  const st = dayStats(), sorted = attempts.slice().sort((a,b) => new Date(a.date)-new Date(b.date));
+  const avg = attempts.length ? Math.round(attempts.reduce((s,a)=>s+a.percentage,0)/attempts.length*10)/10 : 0;
+  const hi = attempts.length ? Math.max(...attempts.map(a=>a.percentage)) : 0;
+  const done = TOPIC_DAYS.filter(d => status(st[d.id]).k === "done").length;
+  const totC = attempts.reduce((s,a)=>s+a.correct,0), totQ = attempts.reduce((s,a)=>s+a.total,0);
+  const half = ids => { const n = ids.filter(id => status(st[id]).k==="done").length; return {n, t:ids.length, p:pct(n, ids.length)}; };
+  const h1 = half(DAYS[6].covers), h2 = half([8,9,10,11,12,13]);
+  const attemptedDays = TOPIC_DAYS.filter(d => st[d.id].attempts);
+  const weak = attemptedDays.filter(d => st[d.id].latest < settings.passPct).sort((a,b)=>st[a.id].latest-st[b.id].latest);
+  const strong = attemptedDays.filter(d => st[d.id].latest >= 80).sort((a,b)=>st[b.id].latest-st[a.id].latest);
+  const run = load(K.run, null);
+  c.innerHTML = `
+  ${BANK_ERRORS.length ? `<div class="card note"><b>Question bank validation failed:</b><br>${BANK_ERRORS.map(esc).join("<br>")}</div>` : ""}
+  ${storageWarn ? `<div class="card note">${esc(storageWarn)}</div>` : ""}
+  ${run ? `<div class="card" style="border-color:var(--pri)"><div class="row"><div><b>You have an unfinished test</b><div class="small mut">${esc(run.cfg.label)} · ${run.items.length} questions</div></div><span class="sp"></span><button class="btn" id="resume">Resume</button><button class="btn o" id="discard">Discard</button></div></div>` : ""}
+  <div class="card" style="background:linear-gradient(120deg,var(--sec),var(--pri));color:#fff;border:0">
+    <div class="row"><div><div style="font-size:12px;opacity:.85;text-transform:uppercase;letter-spacing:.05em">${esc(PLAN.sem)} · ${esc(PLAN.course)}</div>
+    <div style="font-size:20px;font-weight:700;margin:4px 0">${esc(PLAN.cert)}</div>
+    <div class="small" style="opacity:.9">${settings.name ? "Welcome, "+esc(settings.name)+" · " : ""}60 MCQs across 12 teaching days · Mock Test 1 (Day 7) & Mock Test 2 (Day 14)</div></div><span class="sp"></span>
+    <button class="btn" style="background:#fff;color:var(--sec);border-color:#fff" data-go="setup">Start a test →</button></div></div>
+  <div class="grid g6">
+    ${[["Teaching days",12],["Questions",QUESTIONS.length],["Tests attempted",attempts.length],["Average score",avg+"%"],["Highest score",hi+"%"],["Completion",pct(done,12)+"%"]].map(([l,v])=>`<div class="stat"><div class="l">${l}</div><div class="v">${v}</div></div>`).join("")}
+  </div><br>
+  <div class="grid g2">
+    <div class="card"><h3>Score trend</h3>${lineChart(sorted.map(a=>a.percentage), sorted.map(a=>a.label+" · "+fmtDate(a.date)), settings.passPct)}</div>
+    <div class="card"><h3>Course progress</h3>
+      <div class="small row"><b>First half (Days 1–6)</b><span class="sp"></span>${h1.n}/${h1.t} days passed</div><div class="bar" style="margin:6px 0 14px"><i style="width:${h1.p}%"></i></div>
+      <div class="small row"><b>Second half (Days 8–13)</b><span class="sp"></span>${h2.n}/${h2.t} days passed</div><div class="bar" style="margin:6px 0 14px"><i style="width:${h2.p}%"></i></div>
+      <div class="small row"><b>Overall accuracy</b><span class="sp"></span>${pct(totC,totQ)}% (${totC}/${totQ} answers)</div><div class="bar" style="margin:6px 0 14px"><i style="width:${pct(totC,totQ)}%;background:var(--ok)"></i></div>
+      <div class="grid g2" style="gap:10px">
+        <div><div class="small" style="font-weight:600;margin-bottom:4px">Needs revision</div>${weak.length ? weak.slice(0,5).map(d=>`<div class="small">Day ${d.day} · ${esc(d.title)} <span class="pill err">${st[d.id].latest}%</span></div>`).join("") : `<div class="small mut">None yet</div>`}</div>
+        <div><div class="small" style="font-weight:600;margin-bottom:4px">Strong days</div>${strong.length ? strong.slice(0,5).map(d=>`<div class="small">Day ${d.day} · ${esc(d.title)} <span class="pill ok">${st[d.id].latest}%</span></div>`).join("") : `<div class="small mut">None yet</div>`}</div>
+      </div></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>Day-wise performance (latest score)</h3>${hBars(TOPIC_DAYS.map(d=>({label:`Day ${d.day} · ${d.title}`, value:st[d.id].latest, sub:st[d.id].attempts?st[d.id].attempts+" tries · ":""})))}</div>
+    <div class="card"><h3>Recent attempts</h3>${attempts.length ? `<div class="tw"><table><tr><th>Test</th><th>Date</th><th>Score</th><th></th></tr>${attempts.slice().sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,6).map(a=>`<tr><td>${esc(a.label)}</td><td class="small">${fmtDate(a.date)}</td><td><span class="pill ${a.passed?"ok":"err"}">${a.percentage}%</span></td><td><button class="btn o s" data-view="${a.id}">View</button></td></tr>`).join("")}</table></div>` : `<div class="empty">No tests taken yet.</div>`}</div>
+  </div>`;
+  bindCommon(c);
+  if (run){ $("#resume").onclick = () => resumeRun(run); $("#discard").onclick = () => modal({title:"Discard unfinished test?", body:"The answers in this test will be lost.", ok:"Discard", danger:true, onOk:()=>{ localStorage.removeItem(K.run); exam=null; render(); }}); }
+}
+function bindCommon(c){
+  c.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
+  c.querySelectorAll("[data-view]").forEach(b => b.onclick = () => { resultAttempt = attempts.find(a => a.id === b.dataset.view); if (resultAttempt) go("results"); });
+  c.querySelectorAll("[data-start]").forEach(b => b.onclick = () => { setupPreset = JSON.parse(b.dataset.start); go("setup"); });
+}
+
+/* ================= PLANNER ================= */
+let plannerFilter = "all";
+function vPlanner(c){
+  const st = dayStats();
+  const f = plannerFilter;
+  const keep = d => { if (d.mock) return f==="all" || f==="mock"; const s = status(st[d.id]).k;
+    return f==="all" || (f==="h1" && d.day<=6) || (f==="h2" && d.day>=8) || (f==="none" && s==="none") || (f==="done" && s==="done") || (f==="weak" && s==="weak"); };
+  const filters = [["all","All days"],["h1","Days 1–6"],["h2","Days 8–13"],["mock","Mock tests"],["none","Not attempted"],["done","Completed"],["weak","Needs improvement"]];
+  c.innerHTML = `<div class="card"><div class="row"><div><b>${esc(PLAN.course)}</b> · ${esc(PLAN.sem)}<div class="small mut">Certification ${esc(PLAN.cert)}</div></div><span class="sp"></span>
+    <a class="btn o s" href="${PLAN.learning}" target="_blank" rel="noopener">Learning path ↗</a><a class="btn o s" href="${PLAN.exam}" target="_blank" rel="noopener">Exam page ↗</a></div>
+    <div class="chips" style="margin-top:14px">${filters.map(([k,l])=>`<button class="chip ${f===k?"on":""}" data-f="${k}">${l}</button>`).join("")}</div></div>
+  ${DAYS.filter(keep).map(d => {
+    if (d.mock){ const n = QUESTIONS.filter(q => d.covers.includes(q.dayId)).length;
+      const mine = attempts.filter(a => a.scope === "mock"+d.mock); const best = mine.length ? Math.max(...mine.map(a=>a.percentage)) : null;
+      return `<div class="day mock"><div class="num"><small>DAY</small>${d.day}</div><div class="body"><h4>${esc(d.title)}</h4>
+      <div class="small mut">Covers Day ${d.covers.join(", ")} · ${n} questions · ${mine.length} attempts${best!=null?" · best "+best+"%":""}</div>
+      <div style="margin-top:8px"><button class="btn w s" data-start='${JSON.stringify({scope:"mock"+d.mock})}'>Start Mock Test ${d.mock}</button></div></div></div>`; }
+    const s = st[d.id], stt = status(s), n = QUESTIONS.filter(q=>q.dayId===d.id).length;
+    return `<div class="day"><div class="num"><small>DAY</small>${d.day}</div><div class="body"><div class="row"><h4>${esc(d.title)}</h4><span class="pill ${stt.c}">${stt.t}</span></div>
+      <div class="subs">${d.subs.map(x=>`<span>${esc(x)}</span>`).join("")}</div>
+      <div class="small mut">${n} questions · ${s.attempts} attempts · best ${s.best??"–"}${s.best!=null?"%":""} · latest ${s.latest??"–"}${s.latest!=null?"%":""}</div>
+      <div style="margin-top:8px" class="row"><button class="btn s" data-start='${JSON.stringify({scope:"day", day:d.id})}'>Start test</button></div></div></div>`;
+  }).join("") || `<div class="empty card">No days match this filter.</div>`}`;
+  c.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { plannerFilter = b.dataset.f; render(); });
+  bindCommon(c);
+}
+
+/* ================= SETUP ================= */
+let setupPreset = null;
+function vSetup(c){
+  const p = setupPreset || {}; setupPreset = null;
+  const cfg = { scope:p.scope||"mock2", day:p.day||1, custom:p.custom||[], count:p.count || (p.scope==="day" ? "all" : String(settings.count)), difficulty:p.difficulty||"Mixed", mode:p.mode||"exam",
+    time:p.time||settings.duration, randomQ:p.randomQ ?? settings.randomQ, randomO:p.randomO ?? settings.randomO, negative:p.negative ?? settings.negative, explain:p.explain || settings.explainMode, qids:p.qids||null, label:p.label||null };
+  const scopes = [["day","Single day"],["mock1","Mock Test 1 (Days 1–6)"],["mock2","Mock Test 2 (Full – 60 Qs)"],["custom","Custom selection"]];
+  if (cfg.qids) scopes.push(["list", cfg.label||"Selected questions"]);
+  if (cfg.qids) cfg.scope = "list";
+  c.innerHTML = `${BANK_ERRORS.length?`<div class="card note">Question bank has validation errors – tests are disabled.</div>`:""}
+  <div class="card"><h3>1. Scope</h3><div class="chips" id="scopes">${scopes.map(([k,l])=>`<button class="chip" data-s="${k}">${esc(l)}</button>`).join("")}</div>
+    <div id="dayPick" style="margin-top:12px"><label class="f">Day</label><select id="daySel">${TOPIC_DAYS.map(d=>`<option value="${d.id}">Day ${d.day} – ${esc(d.title)}</option>`).join("")}</select></div>
+    <div id="customPick" style="margin-top:12px"><label class="f">Choose days</label><div class="grid g2" style="gap:2px">${TOPIC_DAYS.map(d=>`<label class="chk"><input type="checkbox" value="${d.id}"> Day ${d.day} – ${esc(d.title)}</label>`).join("")}</div></div></div>
+  <div class="grid g2">
+   <div class="card"><h3>2. Questions</h3>
+     <label class="f">Number of questions</label><select id="cnt">${["5","10","15","20","30","all"].map(v=>`<option value="${v}">${v==="all"?"All available":v+" questions"}</option>`).join("")}</select>
+     <label class="f" style="margin-top:12px">Difficulty</label><select id="diff">${["Mixed","Beginner","Intermediate","Advanced"].map(v=>`<option>${v}</option>`).join("")}</select>
+     <div class="small mut" style="margin-top:10px" id="avail"></div></div>
+   <div class="card"><h3>3. Mode & timing</h3>
+     <div class="chips" id="modes"><button class="chip" data-m="exam">⏱ Exam mode (timed)</button><button class="chip" data-m="practice">📘 Practice mode (no timer)</button></div>
+     <div id="timeBox" style="margin-top:12px"><label class="f">Time limit</label><select id="time">${[5,10,15,30,45,60].map(v=>`<option value="${v}">${v} minutes</option>`).join("")}</select></div>
+     <label class="f" style="margin-top:12px">Show explanations</label><select id="expl"><option value="end">Only at the end</option><option value="each">After each answer (answer is locked once chosen)</option></select>
+     <label class="chk" style="margin-top:10px"><input type="checkbox" id="rq"> Randomize question order</label>
+     <label class="chk"><input type="checkbox" id="ro"> Randomize answer options</label>
+     <label class="chk"><input type="checkbox" id="neg"> Negative marking (−0.25 per wrong answer)</label></div>
+  </div>
+  <div class="card row"><div class="small mut">Pass mark: <b>${settings.passPct}%</b> · each correct answer = 1 mark</div><span class="sp"></span><button class="btn" id="go" ${BANK_ERRORS.length?"disabled":""}>Begin test →</button></div>`;
+  const sync = () => {
+    c.querySelectorAll("[data-s]").forEach(b => b.classList.toggle("on", b.dataset.s === cfg.scope));
+    c.querySelectorAll("[data-m]").forEach(b => b.classList.toggle("on", b.dataset.m === cfg.mode));
+    $("#dayPick").classList.toggle("hide", cfg.scope !== "day"); $("#customPick").classList.toggle("hide", cfg.scope !== "custom");
+    $("#timeBox").classList.toggle("hide", cfg.mode !== "exam");
+    const pool = buildPool(cfg); $("#avail").innerHTML = `<b>${pool.length}</b> question(s) match this scope and difficulty.` + (cfg.count!=="all" && +cfg.count > pool.length && pool.length ? ` The test will use all ${pool.length}.` : "");
+  };
+  $("#daySel").value = cfg.day; $("#cnt").value = cfg.count; $("#diff").value = cfg.difficulty; $("#time").value = cfg.time; $("#expl").value = cfg.explain;
+  $("#rq").checked = cfg.randomQ; $("#ro").checked = cfg.randomO; $("#neg").checked = cfg.negative;
+  if (!["5","10","15","20","30","all"].includes(cfg.count)) $("#cnt").value = cfg.count = "10";
+  if (![5,10,15,30,45,60].includes(+cfg.time)) $("#time").value = cfg.time = 15;
+  cfg.custom.forEach(id => { const x = c.querySelector(`#customPick input[value="${id}"]`); if (x) x.checked = true; });
+  c.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { cfg.scope = b.dataset.s; if (cfg.scope === "day") { cfg.count = "all"; $("#cnt").value = "all"; } sync(); });
+  c.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { cfg.mode = b.dataset.m; sync(); });
+  $("#daySel").onchange = e => { cfg.day = +e.target.value; sync(); };
+  c.querySelectorAll("#customPick input").forEach(x => x.onchange = () => { cfg.custom = [...c.querySelectorAll("#customPick input:checked")].map(i=>+i.value); sync(); });
+  $("#cnt").onchange = e => { cfg.count = e.target.value; sync(); };
+  $("#diff").onchange = e => { cfg.difficulty = e.target.value; sync(); };
+  $("#time").onchange = e => cfg.time = +e.target.value;
+  $("#expl").onchange = e => cfg.explain = e.target.value;
+  $("#rq").onchange = e => cfg.randomQ = e.target.checked; $("#ro").onchange = e => cfg.randomO = e.target.checked; $("#neg").onchange = e => cfg.negative = e.target.checked;
+  $("#go").onclick = () => startExam(cfg);
+  sync();
+}
+function scopeDays(cfg){ if (cfg.scope==="day") return [cfg.day]; if (cfg.scope==="mock1") return DAYS[6].covers; if (cfg.scope==="mock2") return DAYS[13].covers; if (cfg.scope==="custom") return cfg.custom; return null; }
+function buildPool(cfg){
+  let pool = cfg.scope === "list" ? (cfg.qids||[]).map(id => QMAP[id]).filter(Boolean) : QUESTIONS.filter(q => scopeDays(cfg).includes(q.dayId));
+  if (cfg.difficulty !== "Mixed") pool = pool.filter(q => q.difficulty === cfg.difficulty);
+  return pool;
+}
+function scopeLabel(cfg){ if (cfg.scope==="day"){ const d = dayById(cfg.day); return `Day ${d.day} – ${d.title}`; } if (cfg.scope==="mock1") return "Mock Test 1 (Days 1–6)"; if (cfg.scope==="mock2") return "Mock Test 2 (Full syllabus)";
+  if (cfg.scope==="custom") return "Custom: Days " + cfg.custom.map(id=>dayById(id).day).sort((a,b)=>a-b).join(", "); return cfg.label || "Selected questions"; }
+
+/* ================= EXAM ================= */
+function startExam(cfg){
+  const errs = validateBank(); if (errs.length){ modal({title:"Cannot start", body:esc(errs.join("; ")), noCancel:true}); return; }
+  if (cfg.scope === "custom" && !cfg.custom.length){ toast("Select at least one day."); return; }
+  let pool = buildPool(cfg); if (!pool.length){ toast("No questions match this selection."); return; }
+  if (cfg.randomQ) pool = shuffle(pool); else pool = pool.slice().sort((a,b) => a.id < b.id ? -1 : 1);
+  if (cfg.count !== "all") pool = pool.slice(0, +cfg.count);
+  const items = pool.map(q => ({ qid:q.id, order: cfg.randomO ? shuffle([0,1,2,3]) : [0,1,2,3] }));
+  const now = Date.now();
+  exam = { cfg:{...cfg, label:scopeLabel(cfg)}, items, answers:{}, marked:[], visited:[0], cur:0, start:now, end: cfg.mode==="exam" ? now + cfg.time*60000 : null, elapsedBefore:0 };
+  persistRun(); view = "exam"; render(); window.scrollTo(0,0); startTimer();
+}
+function resumeRun(run){
+  exam = run; if (exam.paused){ exam.paused = false; }
+  view = "exam"; render(); startTimer();
+}
+function persistRun(){ if (exam) save(K.run, exam); }
+function startTimer(){ stopTimer(); tick(); timerId = setInterval(tick, 500); }
+function stopTimer(){ if (timerId){ clearInterval(timerId); timerId = null; } }
+let timeUpShown = false;
+function tick(){
+  if (!exam) return stopTimer();
+  const el = $("#timer"); const used = (Date.now()-exam.start)/1000;
+  if (exam.end){ const left = (exam.end - Date.now())/1000;
+    if (el){ el.textContent = "⏱ " + fmtTime(left); el.classList.toggle("low", left <= 60); }
+    if (left <= 0){ stopTimer();
+      if (settings.autoSubmit){ toast("Time is up – test submitted automatically."); submitExam(); }
+      else if (!timeUpShown){ timeUpShown = true; modal({title:"Time is up", body:"The time limit has been reached. Submit to see your results.", ok:"Submit now", noCancel:true, onOk:() => { timeUpShown=false; submitExam(); }}); }
+    }
+  } else if (el) el.textContent = "⏱ " + fmtTime(used) + " (practice)";
+}
+function qState(i){ const a = exam.answers[i] != null, r = exam.marked.includes(i), v = exam.visited.includes(i);
+  return a && r ? "ansrev" : r ? "rev" : a ? "ans" : v ? "vis" : ""; }
+function vExam(c){
+  if (!exam){ c.innerHTML = `<div class="empty card">No test in progress. <br><br><button class="btn" data-go="setup">Start a test</button></div>`; bindCommon(c); return; }
+  const it = exam.items[exam.cur], q = QMAP[it.qid], sel = exam.answers[exam.cur], n = exam.items.length;
+  const answered = Object.keys(exam.answers).length, locked = exam.cfg.explain === "each" && sel != null;
+  if (!exam.visited.includes(exam.cur)) exam.visited.push(exam.cur);
+  c.innerHTML = `<div class="exam"><div>
+   <div class="card"><div class="qhead"><b>Question ${exam.cur+1} of ${n}</b><span class="pill">${esc(q.difficulty)}</span><span class="pill gr">Day ${q.day} · ${esc(q.topicName)}</span><span class="sp"></span>
+     <button class="bm ${bookmarks.has(q.id)?"on":""}" id="bmk" title="Bookmark">★</button><span class="timer" id="timer"></span></div>
+     <div class="bar" style="margin-bottom:14px"><i style="width:${pct(answered,n)}%"></i></div>
+     <div class="small mut">${esc(q.subtopic)}</div><div class="qtext">${esc(q.question)}</div>
+     ${q.code ? `<pre class="code">${esc(q.code)}</pre>` : ""}
+     <div id="opts">${it.order.map((oi,pos) => { let cls = sel===oi ? "sel" : "";
+        if (locked){ if (oi === q.correctAnswer) cls = "right"; else if (sel === oi) cls = "wrong"; }
+        return `<button class="opt ${cls}" data-o="${oi}" ${locked?"disabled":""}><span class="k">${LETTERS[pos]}</span><span>${esc(q.options[oi])}</span></button>`; }).join("")}</div>
+     ${locked ? `<div class="expl"><b class="${sel===q.correctAnswer?"ok":"err"}">${sel===q.correctAnswer?"✔ Correct.":"✘ Incorrect."}</b> ${esc(q.explanation)}</div>` : ""}
+     <div class="navbtns"><button class="btn o" id="prev" ${exam.cur===0?"disabled":""}>← Previous</button>
+       <button class="btn o" id="mark">${exam.marked.includes(exam.cur)?"Unmark review":"Mark for review"}</button>
+       <button class="btn o" id="clr" ${sel==null||locked?"disabled":""}>Clear answer</button><span class="sp"></span>
+       <button class="btn" id="next">${exam.cur===n-1?"Finish ✓":"Next →"}</button></div></div></div>
+   <div><div class="card"><div class="row" style="margin-bottom:10px"><b>Question palette</b><span class="sp"></span><span class="small mut">${answered}/${n} answered</span></div>
+     <div class="pal">${exam.items.map((_,i)=>`<button class="${qState(i)} ${i===exam.cur?"cur":""}" data-j="${i}">${i+1}</button>`).join("")}</div>
+     <div class="legend"><span><i style="background:var(--bd)"></i>Not visited</span><span><i style="background:var(--pri)"></i>Unanswered</span><span><i style="background:var(--ok)"></i>Answered</span><span><i style="background:var(--warn)"></i>For review</span><span style="grid-column:span 2"><i style="background:var(--ok);box-shadow:inset -4px 4px 0 -1px var(--warn)"></i>Answered + review</span></div>
+     <div class="row" style="margin-top:14px"><button class="btn o s" id="fs">⛶ Full screen</button><span class="sp"></span><button class="btn d" id="sub">Submit test</button></div>
+     <div class="small mut" style="margin-top:10px">${esc(exam.cfg.label)}<br>${exam.cfg.negative?"Negative marking ON (−0.25)":"No negative marking"}</div></div></div></div>`;
+  persistRun(); tick();
+  c.querySelectorAll(".opt").forEach(b => b.onclick = () => { if (locked) return; exam.answers[exam.cur] = +b.dataset.o; persistRun(); render(); });
+  const top = () => window.scrollTo(0,0);
+  $("#prev").onclick = () => { exam.cur--; render(); top(); };
+  $("#next").onclick = () => { if (exam.cur < n-1){ exam.cur++; render(); top(); } else confirmSubmit(); };
+  $("#mark").onclick = () => { const i = exam.marked.indexOf(exam.cur); i>=0 ? exam.marked.splice(i,1) : exam.marked.push(exam.cur); render(); };
+  $("#clr").onclick = () => { delete exam.answers[exam.cur]; render(); };
+  $("#sub").onclick = confirmSubmit;
+  $("#bmk").onclick = () => { bookmarks.has(q.id) ? bookmarks.delete(q.id) : bookmarks.add(q.id); saveBookmarks(); render(); };
+  $("#fs").onclick = () => { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(()=>toast("Full screen is not available here.")); else document.exitFullscreen?.(); };
+  c.querySelectorAll("[data-j]").forEach(b => b.onclick = () => { exam.cur = +b.dataset.j; render(); top(); });
+}
+function confirmSubmit(){
+  const n = exam.items.length, a = Object.keys(exam.answers).length, un = n - a, rv = exam.marked.length;
+  modal({ title: un ? "Submit incomplete test?" : "Submit test?", ok:"Submit", cancel:"Keep working",
+    body: `${un ? `<span class="err"><b>${un} question(s) are unanswered.</b></span><br>` : ""}${rv ? `${rv} question(s) are marked for review.<br>` : ""}Answered: <b>${a}/${n}</b>. You cannot change answers after submitting.`, onOk: submitExam });
+}
+function submitExam(){
+  if (!exam) return; stopTimer();
+  const cfg = exam.cfg, neg = cfg.negative ? 0.25 : 0;
+  const responses = exam.items.map((it,i) => { const q = QMAP[it.qid], s = exam.answers[i];
+    return { qid:q.id, dayId:q.dayId, difficulty:q.difficulty, selected: s==null ? null : s, isCorrect: s===q.correctAnswer, order:it.order, marked:exam.marked.includes(i) }; });
+  const correct = responses.filter(r=>r.isCorrect).length, unanswered = responses.filter(r=>r.selected==null).length, incorrect = responses.length - correct - unanswered;
+  const marks = Math.max(0, Math.round((correct - incorrect*neg)*100)/100), total = responses.length;
+  const topicPerformance = {}, diffPerf = {};
+  responses.forEach(r => { (topicPerformance[r.dayId] ||= {correct:0,total:0}).total++; if (r.isCorrect) topicPerformance[r.dayId].correct++;
+    (diffPerf[r.difficulty] ||= {correct:0,total:0}).total++; if (r.isCorrect) diffPerf[r.difficulty].correct++; });
+  const used = cfg.mode==="exam" ? Math.min((Date.now()-exam.start)/1000, cfg.time*60) : (Date.now()-exam.start)/1000;
+  const percentage = pct(marks, total);
+  const a = { id:"ATT-" + Date.now().toString(36).toUpperCase() + "-" + Math.random().toString(36).slice(2,6).toUpperCase(),
+    studentName:settings.name||"", date:new Date().toISOString(), scope:cfg.scope, label:cfg.label, days: cfg.scope==="list" ? [...new Set(responses.map(r=>r.dayId))] : scopeDays(cfg),
+    mode:cfg.mode, difficulty:cfg.difficulty, timeLimitMin: cfg.mode==="exam" ? cfg.time : null, negative:cfg.negative, total, totalMarks:total, marks, percentage,
+    correct, incorrect, unanswered, timeTakenSec:Math.round(used), passPct:settings.passPct, passed: percentage >= settings.passPct, responses, topicPerformance, difficultyPerformance:diffPerf, cfg };
+  attempts.push(a); saveAttempts(); localStorage.removeItem(K.run); exam = null;
+  if (document.fullscreenElement) document.exitFullscreen?.().catch(()=>{});
+  resultAttempt = a; view = "results"; render(); window.scrollTo(0,0);
+}
+
+/* ================= RESULTS ================= */
+let reviewFilter = "all";
+function vResults(c){
+  const a = resultAttempt; if (!a){ c.innerHTML = `<div class="empty card">Select an attempt from History.</div>`; return; }
+  const tp = Object.entries(a.topicPerformance).map(([id,t]) => ({d:dayById(+id), p:pct(t.correct,t.total), t})).filter(x=>x.d).sort((x,y)=>x.d.day-y.d.day);
+  const byP = tp.slice().sort((x,y)=>x.p-y.p), weak = byP.slice(0,5), strong = byP.slice().reverse().slice(0,5);
+  const revise = tp.filter(x => x.p < a.passPct);
+  const rows = a.responses.filter(r => reviewFilter==="all" || (reviewFilter==="wrong" && r.selected!=null && !r.isCorrect) || (reviewFilter==="un" && r.selected==null) || (reviewFilter==="right" && r.isCorrect));
+  const letter = (r, oi) => LETTERS[(r.order||[0,1,2,3]).indexOf(oi)];
+  c.innerHTML = `
+  <div class="card"><div class="row"><div><div class="small mut">${esc(a.label)} · ${fmtDate(a.date)}${a.studentName?" · "+esc(a.studentName):""}</div>
+     <div class="row" style="margin-top:6px"><span class="big ${a.passed?"ok":"err"}">${a.percentage}%</span><span class="pill ${a.passed?"ok":"err"}" style="font-size:15px">${a.passed?"PASS":"FAIL"}</span></div>
+     <div class="small mut">Pass mark ${a.passPct}% · ${a.mode==="exam"?"Exam mode, "+a.timeLimitMin+" min":"Practice mode"} · Difficulty: ${esc(a.difficulty)}${a.negative?" · Negative marking":""}</div></div><span class="sp"></span>
+     <div class="row noprint"><button class="btn" id="retake">↻ Retake</button>${a.incorrect+a.unanswered?`<button class="btn o" id="retryWrong">Practice wrong answers</button>`:""}<button class="btn o" id="csv1">CSV</button><button class="btn o" onclick="window.print()">Print</button></div></div></div>
+  <div class="grid g4">${[["Total questions",a.total],["Correct",a.correct],["Incorrect",a.incorrect],["Unanswered",a.unanswered],["Marks",a.marks+" / "+a.totalMarks],["Percentage",a.percentage+"%"],["Time used",fmtTime(a.timeTakenSec)],["Result",a.passed?"Pass":"Fail"]].map(([l,v])=>`<div class="stat"><div class="l">${l}</div><div class="v" style="font-size:22px">${v}</div></div>`).join("")}</div><br>
+  <div class="grid g2">
+    <div class="card"><h3>Answer distribution</h3>${donut([{v:a.correct,color:"var(--ok)",label:"Correct"},{v:a.incorrect,color:"var(--err)",label:"Incorrect"},{v:a.unanswered,color:"var(--warn)",label:"Unanswered"}])}
+      <h3 style="margin-top:18px">By difficulty</h3>${hBars(DIFFS.filter(d=>a.difficultyPerformance[d]).map(d=>({label:d, value:pct(a.difficultyPerformance[d].correct,a.difficultyPerformance[d].total), sub:`${a.difficultyPerformance[d].correct}/${a.difficultyPerformance[d].total} · `})))}</div>
+    <div class="card"><h3>Day-wise score</h3>${hBars(tp.map(x=>({label:`Day ${x.d.day} · ${x.d.title}`, value:x.p, sub:`${x.t.correct}/${x.t.total} · `})))}</div>
+  </div>
+  ${tp.length>1?`<div class="grid g3">
+    <div class="card"><h3>Weakest days</h3>${weak.map(x=>`<div class="small">Day ${x.d.day} · ${esc(x.d.title)} <span class="pill ${band(x.p).c}">${x.p}%</span></div>`).join("")}</div>
+    <div class="card"><h3>Strongest days</h3>${strong.map(x=>`<div class="small">Day ${x.d.day} · ${esc(x.d.title)} <span class="pill ${band(x.p).c}">${x.p}%</span></div>`).join("")}</div>
+    <div class="card"><h3>Recommended revision</h3>${revise.length?revise.map(x=>`<div class="small">• Day ${x.d.day}: ${esc(x.d.subs.join(", "))}</div>`).join(""):`<div class="small ok">All days at or above the pass mark. Well done!</div>`}</div></div>`
+  : revise.length?`<div class="card"><h3>Recommended revision</h3>${revise.map(x=>`<div class="small">• Day ${x.d.day}: ${esc(x.d.subs.join(", "))}</div>`).join("")}</div>`:""}
+  <div class="card"><div class="row"><h3 style="margin:0">Answer review</h3><span class="sp"></span><div class="chips noprint">${[["all","All"],["wrong","Incorrect"],["un","Unanswered"],["right","Correct"]].map(([k,l])=>`<button class="chip ${reviewFilter===k?"on":""}" data-rf="${k}">${l}</button>`).join("")}</div></div><br>
+  ${rows.map(r => { const q = QMAP[r.qid]; const i = a.responses.indexOf(r)+1;
+    if (!q) return `<div class="rv u">Question ${esc(r.qid)} is no longer in the bank.</div>`;
+    const cls = r.selected==null ? "u" : r.isCorrect ? "c" : "x";
+    return `<div class="rv ${cls}"><div class="row small"><b>Q${i}</b><span class="pill">${esc(q.difficulty)}</span><span class="pill gr">Day ${q.day} · ${esc(q.subtopic)}</span><span class="sp"></span>
+      <span class="pill ${cls==="c"?"ok":cls==="x"?"err":"warn"}">${cls==="c"?"Correct":cls==="x"?"Incorrect":"Unanswered"}</span></div>
+      <div style="font-weight:600;margin:8px 0">${esc(q.question)}</div>${q.code?`<pre class="code">${esc(q.code)}</pre>`:""}
+      <div class="ans">Your answer: ${r.selected==null?`<i class="mut">not answered</i>`:`<b class="${r.isCorrect?"ok":"err"}">${letter(r,r.selected)}. ${esc(q.options[r.selected])}</b>`}</div>
+      ${r.isCorrect?"":`<div class="ans">Correct answer: <b class="ok">${letter(r,q.correctAnswer)}. ${esc(q.options[q.correctAnswer])}</b></div>`}
+      <div class="expl">${esc(q.explanation)}</div></div>`; }).join("") || `<div class="empty">Nothing in this filter.</div>`}</div>`;
+  c.querySelectorAll("[data-rf]").forEach(b => b.onclick = () => { reviewFilter = b.dataset.rf; render(); });
+  $("#retake").onclick = () => { setupPreset = {...a.cfg, custom:a.cfg.custom||[]}; if (a.cfg.scope==="list") setupPreset.qids = a.cfg.qids; go("setup"); };
+  const rw = $("#retryWrong"); if (rw) rw.onclick = () => { setupPreset = {scope:"list", qids:a.responses.filter(r=>!r.isCorrect).map(r=>r.qid), label:"Retry wrong answers"}; go("setup"); };
+  $("#csv1").onclick = () => exportCSV([a], true);
+}
+
+/* ================= HISTORY ================= */
+let hist = {sort:"date", dir:-1, type:"all", mode:"all"};
+function vHistory(c){
+  let list = attempts.filter(a => (hist.type==="all" || (hist.type==="day"&&a.scope==="day") || (hist.type==="mock"&&a.scope.startsWith("mock")) || (hist.type==="other"&&["custom","list"].includes(a.scope)) || (hist.type==="h1" && (a.days||[]).every(d=>d<=6)) || (hist.type==="h2" && (a.days||[]).every(d=>d>=8)))
+    && (hist.mode==="all" || a.mode===hist.mode));
+  list.sort((x,y) => hist.dir * (hist.sort==="date" ? new Date(x.date)-new Date(y.date) : x.percentage-y.percentage));
+  const ord = attempts.slice().sort((x,y)=>new Date(x.date)-new Date(y.date)).map(a=>a.id);
+  c.innerHTML = `<div class="card note">Scores are saved in this browser's local storage on this device only. They are not synced to other devices or browsers, and clearing browser data removes them. Use <b>Export JSON</b> to keep a backup.</div>
+  <div class="card"><div class="row"><select id="ht" style="width:auto"><option value="all">All tests</option><option value="day">Single-day tests</option><option value="mock">Mock tests</option><option value="other">Custom / retry</option><option value="h1">Days 1–6 only</option><option value="h2">Days 8–13 only</option></select>
+   <select id="hm" style="width:auto"><option value="all">Exam + practice</option><option value="exam">Exam mode</option><option value="practice">Practice mode</option></select><span class="sp"></span>
+   <button class="btn o s" id="xj">Export JSON</button><button class="btn o s" id="xc">Export CSV</button><button class="btn o s" id="ij">Import JSON</button><button class="btn d s" id="clr">Clear all</button></div><br>
+  ${list.length?`<div class="tw"><table><tr><th>#</th><th class="sort" data-s="date">Date ${hist.sort==="date"?(hist.dir<0?"▼":"▲"):""}</th><th>Examination</th><th>Qs</th><th>Score</th><th class="sort" data-s="score">% ${hist.sort==="score"?(hist.dir<0?"▼":"▲"):""}</th><th>Status</th><th></th></tr>
+   ${list.map(a=>`<tr><td>${ord.indexOf(a.id)+1}</td><td class="small">${fmtDate(a.date)}</td><td>${esc(a.label)}<div class="small mut">${a.mode==="exam"?"Exam":"Practice"} · ${esc(a.difficulty)}${a.studentName?" · "+esc(a.studentName):""}</div></td><td>${a.total}</td><td>${a.marks}/${a.totalMarks}</td><td><b>${a.percentage}%</b></td><td><span class="pill ${a.passed?"ok":"err"}">${a.passed?"Pass":"Fail"}</span></td>
+   <td style="white-space:nowrap"><button class="btn o s" data-view="${a.id}">View</button> <button class="btn o s" data-del="${a.id}" title="Delete">🗑</button></td></tr>`).join("")}</table></div>`:`<div class="empty">No attempts${attempts.length?" match this filter":" yet"}.</div>`}</div>`;
+  $("#ht").value = hist.type; $("#hm").value = hist.mode;
+  $("#ht").onchange = e => { hist.type = e.target.value; render(); }; $("#hm").onchange = e => { hist.mode = e.target.value; render(); };
+  c.querySelectorAll("th[data-s]").forEach(th => th.onclick = () => { if (hist.sort===th.dataset.s) hist.dir *= -1; else { hist.sort = th.dataset.s; hist.dir = -1; } render(); });
+  c.querySelectorAll("[data-del]").forEach(b => b.onclick = () => modal({title:"Delete this attempt?", body:"This cannot be undone.", ok:"Delete", danger:true, onOk:() => { attempts = attempts.filter(a=>a.id!==b.dataset.del); saveAttempts(); toast("Attempt deleted."); render(); }}));
+  $("#clr").onclick = () => modal({title:"Clear all history?", body:`All ${attempts.length} attempts will be deleted permanently. Export a JSON backup first if you need it.`, ok:"Delete all", danger:true, onOk:() => { attempts = []; saveAttempts(); toast("History cleared."); render(); }});
+  $("#xj").onclick = exportJSON; $("#xc").onclick = () => exportCSV(attempts); $("#ij").onclick = importJSON;
+  bindCommon(c);
+}
+function exportJSON(){ download(`abap_mcq_backup_${new Date().toISOString().slice(0,10)}.json`, JSON.stringify({app:"ABAP-C_ABAPD-60", version:1, exported:new Date().toISOString(), attempts, settings, bookmarks:[...bookmarks]}, null, 2), "application/json"); toast("JSON exported."); }
+function csvCell(v){ v = String(v ?? ""); return /[",\n]/.test(v) ? `"${v.replace(/"/g,'""')}"` : v; }
+function exportCSV(list, detailed){
+  if (!list.length){ toast("Nothing to export."); return; }
+  let rows = [["Attempt ID","Student","Date","Examination","Mode","Difficulty","Questions","Correct","Incorrect","Unanswered","Marks","Max marks","Percentage","Time (s)","Result"]];
+  list.forEach(a => rows.push([a.id,a.studentName,a.date,a.label,a.mode,a.difficulty,a.total,a.correct,a.incorrect,a.unanswered,a.marks,a.totalMarks,a.percentage,a.timeTakenSec,a.passed?"Pass":"Fail"]));
+  if (detailed){ rows.push([]); rows.push(["#","Question ID","Day","Subtopic","Difficulty","Question","Your answer","Correct answer","Status"]);
+    list[0].responses.forEach((r,i) => { const q = QMAP[r.qid]; if (!q) return; rows.push([i+1,q.id,q.day,q.subtopic,q.difficulty,q.question, r.selected==null?"":q.options[r.selected], q.options[q.correctAnswer], r.selected==null?"Unanswered":r.isCorrect?"Correct":"Incorrect"]); }); }
+  download(detailed ? `abap_result_${list[0].id}.csv` : `abap_exam_history.csv`, "﻿" + rows.map(r=>r.map(csvCell).join(",")).join("\r\n"), "text/csv"); toast("CSV exported.");
+}
+function importJSON(){
+  const inp = document.createElement("input"); inp.type = "file"; inp.accept = ".json,application/json";
+  inp.onchange = () => { const f = inp.files[0]; if (!f) return; const rd = new FileReader();
+    rd.onload = () => { try { const d = JSON.parse(rd.result); const list = Array.isArray(d) ? d : d.attempts; if (!Array.isArray(list)) throw new Error("No attempts found");
+        const ok = list.filter(validAttempt), have = new Set(attempts.map(a=>a.id)); const add = ok.filter(a => !have.has(a.id));
+        attempts = attempts.concat(add); saveAttempts();
+        if (!Array.isArray(d) && Array.isArray(d.bookmarks)){ d.bookmarks.forEach(id => QMAP[id] && bookmarks.add(id)); saveBookmarks(); }
+        modal({title:"Import complete", body:`${add.length} attempt(s) added. ${ok.length-add.length} already existed. ${list.length-ok.length} invalid record(s) skipped.`, noCancel:true, onOk:render});
+      } catch(e){ modal({title:"Import failed", body:"The file is not a valid backup from this app.", noCancel:true}); } };
+    rd.readAsText(f); };
+  inp.click();
+}
+
+/* ================= PROGRESS ================= */
+function vProgress(c){
+  const st = dayStats(), ps = attempts.map(a=>a.percentage);
+  const totC = attempts.reduce((s,a)=>s+a.correct,0), totQ = attempts.reduce((s,a)=>s+a.total,0);
+  const att = TOPIC_DAYS.filter(d=>st[d.id].attempts).length;
+  c.innerHTML = `<div class="grid g4">${[["Tests attempted",attempts.length],["Average",ps.length?Math.round(ps.reduce((s,v)=>s+v,0)/ps.length*10)/10+"%":"–"],["Highest",ps.length?Math.max(...ps)+"%":"–"],["Lowest",ps.length?Math.min(...ps)+"%":"–"],["Overall accuracy",pct(totC,totQ)+"%"],["Days passed",TOPIC_DAYS.filter(d=>status(st[d.id]).k==="done").length+" / 12"],["Days attempted",att+" / 12"],["Not attempted",12-att]].map(([l,v])=>`<div class="stat"><div class="l">${l}</div><div class="v" style="font-size:22px">${v}</div></div>`).join("")}</div><br>
+  <div class="card"><h3>Day-wise progress</h3><div class="small mut" style="margin-bottom:10px">Bands: 80–100% Excellent · 60–79% Good · 40–59% Needs Improvement · below 40% Requires Revision</div><div class="tw"><table>
+   <tr><th>Day</th><th>Topic</th><th>Attempts</th><th>Previous</th><th>Latest</th><th>Change</th><th>Best</th><th>Accuracy</th><th>Level</th><th></th></tr>
+   ${TOPIC_DAYS.map(d => { const s = st[d.id], b = band(s.latest), ch = s.prev!=null ? Math.round((s.latest-s.prev)*10)/10 : null;
+     return `<tr><td>${d.day}</td><td>${esc(d.title)}</td><td>${s.attempts}</td><td>${s.prev??"–"}${s.prev!=null?"%":""}</td><td>${s.latest??"–"}${s.latest!=null?"%":""}</td>
+     <td>${ch==null?"–":`<b class="${ch>0?"ok":ch<0?"err":""}">${ch>0?"▲ +":ch<0?"▼ ":""}${ch}%</b>`}</td><td>${s.best??"–"}${s.best!=null?"%":""}</td><td>${s.total?pct(s.correct,s.total)+"%":"–"}</td>
+     <td><span class="pill ${b.c}">${b.t}</span></td><td><button class="btn o s" data-start='${JSON.stringify({scope:"day",day:d.id})}'>Practise</button></td></tr>`; }).join("")}</table></div></div>
+  <div class="card"><h3>Questions you got wrong in your latest answer</h3>${(() => { const ids = wrongLatest(); return ids.length ? `<div class="small mut" style="margin-bottom:10px">${ids.length} question(s) whose most recent answer was wrong or blank.</div><button class="btn" id="pw">Practise these</button>` : `<div class="empty">No wrong answers recorded.</div>`; })()}</div>`;
+  bindCommon(c);
+  const pw = $("#pw"); if (pw) pw.onclick = () => { setupPreset = {scope:"list", qids:wrongLatest(), label:"Review incorrect questions"}; go("setup"); };
+}
+function wrongLatest(){ const last = {}; attempts.slice().sort((a,b)=>new Date(a.date)-new Date(b.date)).forEach(a => a.responses.forEach(r => last[r.qid] = r.isCorrect)); return Object.keys(last).filter(id => !last[id] && QMAP[id]); }
+
+/* ================= QUESTION BANK ================= */
+let bank = {q:"", day:"all", diff:"all", bm:false, open:new Set()};
+function vBank(c){
+  const term = bank.q.trim().toLowerCase();
+  const list = QUESTIONS.filter(q => (bank.day==="all"||q.dayId===+bank.day) && (bank.diff==="all"||q.difficulty===bank.diff) && (!bank.bm||bookmarks.has(q.id))
+    && (!term || [q.question,q.code,q.subtopic,q.topicName,...q.options].join(" ").toLowerCase().includes(term)));
+  c.innerHTML = `<div class="card"><div class="grid g4" style="gap:10px"><input type="search" id="bq" placeholder="Search keyword…" value="${esc(bank.q)}">
+    <select id="bd"><option value="all">All days</option>${TOPIC_DAYS.map(d=>`<option value="${d.id}">Day ${d.day} – ${esc(d.title)}</option>`).join("")}</select>
+    <select id="bf"><option value="all">All difficulties</option>${DIFFS.map(d=>`<option>${d}</option>`).join("")}</select>
+    <label class="chk"><input type="checkbox" id="bb" ${bank.bm?"checked":""}> Bookmarked only (${bookmarks.size})</label></div>
+    <div class="row" style="margin-top:10px"><span class="small mut">${list.length} question(s)</span><span class="sp"></span><button class="btn s" id="bp" ${list.length?"":"disabled"}>Practise these ${list.length}</button></div></div>
+  <div id="bl">${list.map(q => { const op = bank.open.has(q.id);
+    return `<div class="rv"><div class="row small"><b>${q.id}</b><span class="pill">${q.difficulty}</span><span class="pill gr">Day ${q.day} · ${esc(q.subtopic)}</span><span class="sp"></span><button class="bm ${bookmarks.has(q.id)?"on":""}" data-bm="${q.id}" title="Bookmark">★</button></div>
+     <div style="font-weight:600;margin:8px 0">${esc(q.question)}</div>${q.code?`<pre class="code">${esc(q.code)}</pre>`:""}
+     ${q.options.map((o,i)=>`<div class="small" style="margin:3px 0;${op&&i===q.correctAnswer?"color:var(--ok);font-weight:700":""}">${LETTERS[i]}. ${esc(o)}${op&&i===q.correctAnswer?" ✔":""}</div>`).join("")}
+     ${op?`<div class="expl">${esc(q.explanation)}</div>`:""}<button class="btn o s" data-op="${q.id}" style="margin-top:8px">${op?"Hide answer":"Show answer"}</button></div>`; }).join("") || `<div class="empty card">No questions match.</div>`}</div>`;
+  $("#bd").value = bank.day; $("#bf").value = bank.diff;
+  let deb; $("#bq").oninput = e => { clearTimeout(deb); deb = setTimeout(() => { bank.q = e.target.value; render(); const i = $("#bq"); i.focus(); i.setSelectionRange(i.value.length,i.value.length); }, 250); };
+  $("#bd").onchange = e => { bank.day = e.target.value; render(); }; $("#bf").onchange = e => { bank.diff = e.target.value; render(); }; $("#bb").onchange = e => { bank.bm = e.target.checked; render(); };
+  c.querySelectorAll("[data-bm]").forEach(b => b.onclick = () => { const id = b.dataset.bm; bookmarks.has(id)?bookmarks.delete(id):bookmarks.add(id); saveBookmarks(); render(); });
+  c.querySelectorAll("[data-op]").forEach(b => b.onclick = () => { const id = b.dataset.op; bank.open.has(id)?bank.open.delete(id):bank.open.add(id); render(); });
+  $("#bp").onclick = () => { setupPreset = {scope:"list", qids:list.map(q=>q.id), label: bank.bm ? "Bookmarked questions" : "Question bank selection"}; go("setup"); };
+}
+
+/* ================= SETTINGS ================= */
+function vSettings(c){
+  c.innerHTML = `<div class="grid g2"><div class="card"><h3>Student & exam defaults</h3>
+    <label class="f">Student name (optional)</label><input type="text" id="sn" value="${esc(settings.name)}" maxlength="60">
+    <div class="grid g2" style="margin-top:12px;gap:12px"><div><label class="f">Passing percentage</label><input type="number" id="sp" min="1" max="100" value="${settings.passPct}"></div>
+    <div><label class="f">Default duration</label><select id="sd">${[5,10,15,30,45,60].map(v=>`<option value="${v}">${v} minutes</option>`).join("")}</select></div>
+    <div><label class="f">Default question count</label><select id="sc">${[5,10,15,20,30].map(v=>`<option value="${v}">${v}</option>`).join("")}</select></div>
+    <div><label class="f">Explanations</label><select id="se"><option value="end">At the end</option><option value="each">After each answer</option></select></div></div>
+    <label class="chk" style="margin-top:12px"><input type="checkbox" id="sneg"> Negative marking by default</label>
+    <label class="chk"><input type="checkbox" id="sau"> Auto-submit when time runs out</label>
+    <label class="chk"><input type="checkbox" id="srq"> Randomize question order by default</label>
+    <label class="chk"><input type="checkbox" id="sro"> Randomize answer options by default</label>
+    <label class="f" style="margin-top:10px">Theme</label><select id="sth"><option value="light">Light</option><option value="dark">Dark</option></select>
+    <div style="margin-top:14px"><button class="btn" id="ss">Save settings</button></div></div>
+   <div><div class="card"><h3>Data</h3><p class="small mut">All data stays in this browser on this device (local storage). Nothing is uploaded, and scores do not sync across devices.</p>
+    <div class="row"><button class="btn o" id="dj">Export JSON</button><button class="btn o" id="dc">Export CSV</button><button class="btn o" id="di">Import JSON</button></div>
+    <div style="margin-top:14px"><button class="btn d" id="dr">Reset all application data</button></div></div>
+   <div class="card"><h3>Question bank check</h3>${BANK_ERRORS.length?`<div class="err small">${BANK_ERRORS.map(esc).join("<br>")}</div>`:`<div class="small ok">✔ ${QUESTIONS.length} questions · 12 teaching days × 5 · all ${TOPIC_DAYS.reduce((s,d)=>s+d.subs.length,0)} subtopics covered · unique IDs · 4 options each · valid answer keys · explanations present</div>`}
+    <div class="small mut" style="margin-top:6px">Difficulty mix: ${DIFFS.map(d=>`${d} ${QUESTIONS.filter(q=>q.difficulty===d).length}`).join(" · ")}</div></div></div></div>`;
+  $("#sd").value = settings.duration; $("#sc").value = settings.count; $("#se").value = settings.explainMode; $("#sth").value = settings.theme;
+  $("#sneg").checked = settings.negative; $("#sau").checked = settings.autoSubmit; $("#srq").checked = settings.randomQ; $("#sro").checked = settings.randomO;
+  $("#ss").onclick = () => { const p = Math.round(+$("#sp").value); if (!(p>=1 && p<=100)){ toast("Passing percentage must be 1–100."); return; }
+    Object.assign(settings, {name:$("#sn").value.trim(), passPct:p, duration:+$("#sd").value, count:+$("#sc").value, explainMode:$("#se").value, theme:$("#sth").value,
+      negative:$("#sneg").checked, autoSubmit:$("#sau").checked, randomQ:$("#srq").checked, randomO:$("#sro").checked});
+    saveSettings(); applyTheme(); toast("Settings saved."); };
+  $("#dj").onclick = exportJSON; $("#dc").onclick = () => exportCSV(attempts); $("#di").onclick = importJSON;
+  $("#dr").onclick = () => modal({title:"Reset all data?", body:"All attempts, bookmarks, settings and any unfinished test will be deleted from this browser. This cannot be undone.", ok:"Reset everything", danger:true,
+    onOk:() => { Object.values(K).forEach(k => localStorage.removeItem(k)); attempts = []; bookmarks = new Set(); settings = {...DEFAULT_SETTINGS}; exam = null; applyTheme(); toast("All data reset."); go("dashboard"); }});
+}
+
+/* ================= INIT ================= */
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".nav button").forEach(b => b.onclick = () => go(b.dataset.v));
+  $("#burger").onclick = () => $(".side").classList.toggle("open");
+  $("#themeBtn").onclick = () => { settings.theme = settings.theme==="dark" ? "light" : "dark"; saveSettings(); applyTheme(); };
+  window.addEventListener("beforeunload", e => { if (exam && view === "exam"){ persistRun(); e.preventDefault(); e.returnValue = ""; } });
+  window.addEventListener("storage", e => { if (e.key === K.att){ attempts = load(K.att, [], Array.isArray).filter(validAttempt); if (view !== "exam") render(); } });
+  applyTheme(); render();
+});
+
+</script>
+</body>
+</html>
